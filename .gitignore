@@ -4,6 +4,7 @@ venv/
 __pycache__/
 *.py[cod]
 *.sqlite3
+shopp/staticfiles/
 .env
 .env.*
 !.env.example
