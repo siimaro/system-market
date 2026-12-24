@@ -3,12 +3,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Log in · Kayd Store</title>
+  {% include "kayd_store/includes/pwa_head.html" %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'kayd_store/shop.css' %}?v=37">
+  <link rel="stylesheet" href="{% static 'kayd_store/shop.css' %}?v=83">
 </head>
 <body class="login-body">
   <main class="login-wrap">
@@ -27,5 +28,6 @@
     </form>
     <p class="login-credit">Developed by <strong>Samotech</strong></p>
   </main>
+  <script src="{% static 'kayd_store/shop.js' %}?v=2"></script>
 </body>
 </html>

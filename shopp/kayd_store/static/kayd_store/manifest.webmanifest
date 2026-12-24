@@ -1,0 +1,32 @@
+{
+  "name": "Kayd Store",
+  "short_name": "Kayd",
+  "description": "Shop desk for sales, stock, customers, and payments.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef5f0",
+  "theme_color": "#1f6b4a",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/static/kayd_store/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/kayd_store/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/kayd_store/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

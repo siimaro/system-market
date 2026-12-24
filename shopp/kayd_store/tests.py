@@ -3060,3 +3060,30 @@ class StaffUserTests(TestCase):
         self.assertEqual(page.status_code, 302)
         self.assertTrue(page.url.startswith(reverse("kayd_store:login")))
 
+
+class ProgressiveWebAppTests(TestCase):
+    def test_manifest_service_worker_and_offline_page_are_public(self):
+        manifest = self.client.get(reverse("kayd_store:pwa_manifest"))
+        worker = self.client.get(reverse("kayd_store:pwa_service_worker"))
+        offline = self.client.get(reverse("kayd_store:pwa_offline"))
+        self.assertEqual(manifest.status_code, 200)
+        self.assertContains(manifest, "Kayd Store")
+        self.assertContains(manifest, "standalone")
+        self.assertEqual(worker.status_code, 200)
+        self.assertEqual(worker["Service-Worker-Allowed"], "/")
+        self.assertContains(worker, "kayd-store-shell-v1")
+        self.assertEqual(offline.status_code, 200)
+        self.assertContains(offline, "POS charging is not available offline")
+
+    def test_dashboard_keeps_sales_and_shows_money_cards(self):
+        login_as_owner(self.client)
+        page = self.client.get(reverse("kayd_store:dashboard"))
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, "Sales today")
+        self.assertContains(page, "Daily revenue")
+        self.assertContains(page, "Expenses")
+        self.assertContains(page, "Profit")
+        self.assertContains(page, "Inventory")
+        self.assertContains(page, "Customer debts")
+        self.assertContains(page, "nav-toggle")
+

@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offline · Kayd Store</title>
+  {% include "kayd_store/includes/pwa_head.html" %}
+  <link rel="stylesheet" href="{% static 'kayd_store/shop.css' %}?v=83">
+</head>
+<body class="login-body">
+  <main class="login-wrap">
+    <section class="card login-card">
+      <h1>Kayd Store</h1>
+      <p class="intro">This device is offline. The shop pages need a connection so sales, stock, and payments stay accurate.</p>
+      <p class="help">POS charging is not available offline. Reconnect, then open the shop again.</p>
+      <div class="actions">
+        <a class="button" href="/">Try again</a>
+      </div>
+    </section>
+    <p class="login-credit">Developed by <strong>Samotech</strong></p>
+  </main>
+</body>
+</html>

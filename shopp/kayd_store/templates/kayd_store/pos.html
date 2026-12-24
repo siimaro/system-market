@@ -241,6 +241,7 @@
       </form>
       <div id="pos-print-sheet" class="pos-print-sheet" aria-hidden="true"></div>
     </div>
+    <button type="button" class="pos-cart-jump no-print" id="pos-cart-jump">Open cart</button>
     {{ products_json|json_script:"pos-products" }}
     {{ cart_json|json_script:"pos-cart" }}
     {{ customers_json|json_script:"pos-customers" }}

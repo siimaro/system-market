@@ -11,6 +11,7 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Case, Count, F, ProtectedError, Q as models_Q, Sum, When
+from django.contrib.staticfiles.finders import find as find_static
 from django.http import Http404, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -106,6 +107,40 @@ def _safe_next(request, candidate):
     ):
         return candidate
     return ""
+
+
+def _static_text(relative_path):
+    found = find_static(relative_path)
+    if not found:
+        raise Http404("Missing static file.")
+    with open(found, encoding="utf-8") as handle:
+        return handle.read()
+
+
+@login_not_required
+def pwa_manifest(request):
+    response = HttpResponse(
+        _static_text("kayd_store/manifest.webmanifest"),
+        content_type="application/manifest+json",
+    )
+    response["Cache-Control"] = "no-cache"
+    return response
+
+
+@login_not_required
+def pwa_service_worker(request):
+    response = HttpResponse(
+        _static_text("kayd_store/sw.js"),
+        content_type="application/javascript",
+    )
+    response["Service-Worker-Allowed"] = "/"
+    response["Cache-Control"] = "no-cache"
+    return response
+
+
+@login_not_required
+def pwa_offline(request):
+    return render(request, "kayd_store/offline.html")
 
 
 @login_not_required
@@ -436,11 +471,15 @@ def dashboard(request):
     )
     alert_count = len(low_stock) + expiring_count + len(due_reminders())
 
-    customers_due = [
-        customer
-        for customer in Customer.objects.order_by("name")
-        if customer.current_balance > 0
-    ][:5]
+    customers_due = []
+    customer_debt_total = money(0)
+    for customer in Customer.objects.order_by("name"):
+        balance = customer.current_balance
+        if balance <= 0:
+            continue
+        customer_debt_total += balance
+        if len(customers_due) < 5:
+            customers_due.append(customer)
     suppliers_due = [
         supplier
         for supplier in Supplier.objects.order_by("name")
@@ -476,7 +515,9 @@ def dashboard(request):
             "week_chart": week_chart,
             "week_total": money(sum((row["total"] for row in week_chart), Decimal("0"))),
             "low_stock": low_stock[:4],
+            "low_stock_count": len(low_stock),
             "customers_due": customers_due,
+            "customer_debt_total": customer_debt_total,
             "suppliers_due": suppliers_due,
             "recent_sales": recent_sales,
             "product_count": Product.objects.count(),
